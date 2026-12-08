@@ -42,7 +42,7 @@ def parse_args():
                         help="Loss function: infonce (default) or bce")
     parser.add_argument("--n_train_samples", type=int, default=None, help="Optional subset of training pairs")
     parser.add_argument("--n_val_samples", type=int, default=None, help="Optional subset of validation pairs")
-    parser.add_argument("--output_path", type=str, default="best_cross_attention_reranker.pt", help="Path to save weights")
+    parser.add_argument("--output_path", type=str, default="checkpoints/best_cross_attention_reranker.pt", help="Path to save weights")
     parser.add_argument("--eval_after_training", action="store_true", help="Run benchmark on test set after training")
     parser.add_argument("--seed", type=int, default=42, help="Random seed")
     return parser.parse_args()
@@ -167,7 +167,7 @@ def train():
 
         retriever = TwoStageRetriever(clip_model=model, reranker=reranker, device=device)
         retriever.build_gallery(test_loader, cache_patches=True)
-        retriever.evaluate(test_df, candidate_pool_size=50, alpha=0.5, split_name="Test Set")
+        retriever.evaluate()
 
 if __name__ == "__main__":
     train()
